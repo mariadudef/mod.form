@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualização de Solicitações</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <!-- O menu será inserido aqui pelo script.js -->
+        <div id="menu-container"></div>
+
+        <main class="bg-white p-6 rounded-xl shadow-md">
+            <div class="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4">
+                <h1 class="text-2xl font-bold text-gray-800">Visualizar Solicitações</h1>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="filter-all" class="py-2 px-4 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-75 transition-colors duration-200">Todos</button>
+                    <button id="filter-pending" class="py-2 px-4 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-75 transition-colors duration-200">Pendentes</button>
+                    <button id="filter-approved" class="py-2 px-4 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-75 transition-colors duration-200">Aprovados</button>
+                    <button id="filter-archived" class="py-2 px-4 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-75 transition-colors duration-200">Arquivados</button>
+                </div>
+            </div>
+            
+            <div id="requests-list" class="space-y-4">
+                <!-- A lista de solicitações será inserida aqui pelo script.js -->
+            </div>
+
+            <div id="no-requests-message" class="text-center py-12 text-gray-500 hidden">
+                <p>Nenhuma solicitação encontrada.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Edição de Solicitação -->
+    <div id="edit-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-8 w-full max-w-md m-4">
+            <h2 class="text-xl font-bold mb-4">Editar Solicitação</h2>
+            <form id="edit-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <div>
+                    <label for="edit-colaborador" class="block text-sm font-medium text-gray-700">Colaborador</label>
+                    <input type="text" id="edit-colaborador" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-data-inicio" class="block text-sm font-medium text-gray-700">Data de Início</label>
+                    <input type="date" id="edit-data-inicio" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-data-fim" class="block text-sm font-medium text-gray-700">Data de Fim</label>
+                    <input type="date" id="edit-data-fim" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div class="flex justify-end space-x-4 pt-4">
+                    <button type="button" id="cancel-edit" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancelar</button>
+                    <button type="submit" class="py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cotação -->
+    <div id="quote-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 overflow-y-auto py-10">
+        <div class="bg-white rounded-lg p-8 w-full max-w-lg m-4">
+            <h2 class="text-xl font-bold mb-4">Adicionar/Editar Cotação</h2>
+            <form id="quote-form" class="space-y-4">
+                <input type="hidden" id="quote-id">
+                <input type="hidden" id="editing-quote-id">
+
+                <div>
+                    <label for="quote-type" class="block text-sm font-medium text-gray-700">Tipo de Cotação</label>
+                    <select id="quote-type" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <option value="passagem">Passagem</option>
+                        <option value="hospedagem">Hospedagem</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="ajuda_complementar">Ajuda Complementar</option>
+                    </select>
+                </div>
+                
+                <div class="border-t pt-4">
+                    <label for="quote-value" class="block text-sm font-medium text-gray-700">Valor (R$)</label>
+                    <input type="number" id="quote-value" step="0.01" min="0" placeholder="1250.50" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+
+                <!-- Campos específicos para Passagem -->
+                <div id="passagem-fields" class="space-y-4">
+                    <div>
+                        <label for="passagem-tipo" class="block text-sm font-medium text-gray-700">Tipo de Passagem</label>
+                        <select id="passagem-tipo" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="aerea">Aérea</option>
+                            <option value="terrestre">Terrestre</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos para Passagem Aérea -->
+                    <div id="passagem-aerea-fields" class="space-y-4 border-l-4 border-indigo-200 pl-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="passagem-data-ida" class="block text-sm font-medium text-gray-700">Data Ida</label>
+                                <input type="date" id="passagem-data-ida" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md">
+                            </div>
+                             <div>
+                                <label for="passagem-horario-ida" class="block text-sm font-medium text-gray-700">Horário Ida</label>
+                                <input type="time" id="passagem-horario-ida" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="passagem-data-volta" class="block text-sm font-medium text-gray-700">Data Volta</label>
+                                <input type="date" id="passagem-data-volta" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md">
+                            </div>
+                             <div>
+                                <label for="passagem-horario-volta" class="block text-sm font-medium text-gray-700">Horário Volta</label>
+                                <input type="time" id="passagem-horario-volta" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="passagem-agencia" class="block text-sm font-medium text-gray-700">Agência</label>
+                                <select id="passagem-agencia" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md"><option>Agência A</option><option>Agência B</option></select>
+                            </div>
+                            <div>
+                                <label for="passagem-companhia" class="block text-sm font-medium text-gray-700">Companhia</label>
+                                <select id="passagem-companhia" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md"><option>LATAM</option><option>GOL</option><option>AZUL</option></select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="passagem-detalhes" class="block text-sm font-medium text-gray-700">Detalhes Adicionais</label>
+                            <textarea id="passagem-detalhes" rows="2" class="mt-1 block w-full border-gray-300 rounded-md"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Campos para Passagem Terrestre -->
+                    <div id="passagem-terrestre-fields" class="hidden space-y-4 border-l-4 border-green-200 pl-4">
+                        <div>
+                            <label for="passagem-terrestre-tipo" class="block text-sm font-medium text-gray-700">Modalidade</label>
+                            <select id="passagem-terrestre-tipo" class="mt-1 block w-full px-3 py-2 border-gray-300 rounded-md">
+                                <option value="onibus">Ônibus</option>
+                                <option value="proprio">Transporte Próprio</option>
+                            </select>
+                        </div>
+                        
+                        <div id="transporte-proprio-fields" class="hidden bg-gray-50 p-4 rounded-lg space-y-3">
+                            <h4 class="font-semibold text-gray-600">Calcular Reembolso</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label for="transporte-km" class="block text-xs font-medium text-gray-600">Distância (KM)</label><input type="number" id="transporte-km" class="mt-1 w-full border rounded-md p-2"></div>
+                                <div><label for="valor-km" class="block text-xs font-medium text-gray-600">Valor por KM (R$)</label><input type="number" id="valor-km" step="0.01" class="mt-1 w-full border rounded-md p-2"></div>
+                            </div>
+                             <button type="button" id="calcular-reembolso-btn" class="w-full py-2 text-sm bg-green-600 text-white rounded-md hover:bg-green-700">Calcular Valor</button>
+                        </div>
+
+                         <div>
+                            <label for="terrestre-observacao" class="block text-sm font-medium text-gray-700">Observação</label>
+                            <textarea id="terrestre-observacao" rows="2" class="mt-1 block w-full border-gray-300 rounded-md"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campos específicos para Hospedagem -->
+                <div id="hospedagem-fields" class="hidden space-y-4">
+                    <div>
+                        <label for="hospedagem-hotel" class="block text-sm font-medium text-gray-700">Hotel</label>
+                        <input type="text" id="hospedagem-hotel" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                     <div>
+                        <label for="hospedagem-diarias" class="block text-sm font-medium text-gray-700">Quantidade de Diárias</label>
+                        <input type="number" id="hospedagem-diarias" min="1" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="hospedagem-detalhes" class="block text-sm font-medium text-gray-700">Detalhes</eabel>
+                        <textarea id="hospedagem-detalhes" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Campos específicos para Alimentação -->
+                <div id="alimentacao-fields" class="hidden space-y-4">
+                     <div>
+                        <label for="alimentacao-detalhes" class="block text-sm font-medium text-gray-700">Detalhes</eabel>
+                        <textarea id="alimentacao-detalhes" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Campos específicos para Ajuda Complementar -->
+                <div id="ajuda_complementar-fields" class="hidden space-y-4">
+                     <div>
+                        <label for="ajuda_complementar-detalhes" class="block text-sm font-medium text-gray-700">Detalhes</eabel>
+                        <textarea id="ajuda_complementar-detalhes" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4 pt-4">
+                    <button type="button" id="cancel-quote" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancelar</button>
+                    <button type="submit" class="py-2 px-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Salvar Cotação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

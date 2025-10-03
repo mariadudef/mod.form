@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pedido de Serviços</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para animação de surgimento */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Esconde o input file padrão */
+        .file-input-native {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+        .file-drop-area {
+             border: 2px dashed #d1d5db;
+             border-radius: 0.5rem;
+             padding: 2.5rem 1rem;
+             text-align: center;
+             cursor: pointer;
+             width: 100%;
+             transition: background-color 0.2s ease-in-out;
+        }
+        .file-drop-area:hover {
+            background-color: #f9fafb;
+        }
+        .file-input-text {
+            color: #3b82f6; /* blue-500 */
+            font-weight: 500;
+        }
+        .file-name {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #374151;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-8">
+        <div class="mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Formulário de Pedido de Serviços</h1>
+            <p class="text-gray-500 mt-1">Preencha as informações abaixo para solicitar uma novo serviço.</p>
+        </div>
+
+        <form id="service-form" class="space-y-6" novalidate>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Setor Solicitante -->
+                <div>
+                    <label for="setor" class="block text-sm font-medium text-gray-700 mb-1">Setor Solicitante</label>
+                    <select id="setor" name="setor" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                        <option selected disabled value="">Selecione um setor...</option>
+                        <option value="SC. Núcleo">SC. Núcleo</option>
+                        <option value="Credenciamento">Credenciamento</option>
+                        <option value="T.I">T.I</option>
+                        <option value="Projetos">Projetos</option>
+                        <option value="Qualidade">Qualidade</option>
+                        <option value="Consultores REC">Consultores REC</option>
+                        <option value="Consultores SP">Consultores SP</option>
+                        <option value="Edição">Edição</option>
+                        <option value="Diretoria">Diretoria</option>
+                        <option value="ADM BV">GT BV</option>
+                        <option value="ADM Soledade">GT Soledade</option>
+                        <option value="ADM Gp Escola">GP Escola</option>
+                    </select>
+                </div>
+            
+                <!-- Prazo de Recebimento (SLA) -->
+                <div>
+                    <label for="sla-date" class="block text-sm font-medium text-gray-700 mb-1">Prazo de Recebimento (SLA)</label>
+                    <div class="relative">
+                        <input type="text" id="sla-date" name="sla-date" placeholder="dd/mm/aaaa" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed pl-4 pr-10" readonly>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+
+                    
+                    </div>
+                    <p id="sla-prazo" class="text-sm text-gray-500 mt-1">Selecione um Tipo de Material para definir o prazo.</p>
+                </div>
+                
+                <!-- Empresa -->
+                <div>
+                    <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante</label>
+                    <select id="empresa" name="empresa" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out" required>
+                        <option value="" disabled selected>Selecione uma empresa...</option>
+                        <option value="ABF P">ABF P</option>
+                        <option value="ABF T">ABF T</option>
+                        <option value="BRASILTEC">BRASILTEC</option>
+                        <option value="CENTRO DE ENSINO - FACULDADE">CENTRO DE ENSINO - FACULDADE</option>
+                        <option value="EDITORA GRAU">EDITORA GRAU</option>
+                        <option value="GRAU P ESCOLA">GRAU P ESCOLA</option>
+                        <option value="GRAU P FRANQUEADORA">GRAU P FRANQUEADORA</option>
+                        <option value="GRAU T FILIAL SP">GRAU T FILIAL SP</option>
+                        <option value="GRAU T MATRIZ REC">GRAU T MATRIZ REC</option>
+                        <option value="RCC IMOVEIS">RCC IMOVEIS</option>
+                        <option value="RCF - BOA VISTA">RCF - BOA VISTA</option>
+                        <option value="RCF - SOLEDADE">RCF - SOLEDADE</option>
+                    </select>
+                </div>
+                
+                <!-- Tipo de Serviço -->
+                <div>
+                    <label for="tipo-material" class="block text-sm font-medium text-gray-700 mb-1">Tipos de Serviços</label>
+                    <select id="tipo-material" name="tipo-material" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out" required>
+                        <option value="" disabled selected>Selecione o tipo de material...</option>
+                        <option value="manutencao-ar-condicionado">Manutenção de ar condicionado</option>
+                        <option value="manutencao-predial">Manutenção predial</option>
+                        <option value="transporte">Liberação de transporte de aplicativo</option>
+                        <option value="frete">Frete</option>
+                        <option value="cursos">Cursos/Treinamento</option>
+                        <option value="graficos">Serviços Gráficos</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tipo-material" class="block text-sm font-medium text-gray-700 mb-1">Local</label>
+                    <input type="text" id="Local" name="Local" placeholder="Ex: Sala 7 do Bloco A" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+
+                </div>
+            </div>
+            
+
+            <!-- Campos Condicionais (Renderizados fora do grid) -->
+            <div id="conditional-fields-container" class="space-y-6">
+                <!-- CAMPO ESPECÍFICO: Manutenção de Ar Condicionado -->
+                <div id="sub-ar-condicionado" class="hidden space-y-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                     <label class="block text-sm font-medium text-gray-700">Foto da Etiqueta do Ar Condicionado</label>
+                     <div class="file-input-wrapper">
+                         <div class="file-drop-area">
+                             <span class="file-input-text">Clique ou arraste para anexar a foto</span>
+                             <span id="ar-etiqueta-filename" class="file-name"></span>
+                         </div>
+                         <input type="file" id="ar-etiqueta-anexo" name="ar-etiqueta-anexo" class="file-input-native" accept="image/*">
+                     </div>
+                </div>
+                
+                <!-- CAMPO ESPECÍFICO: Serviços Gráficos -->
+                <div id="sub-graficos" class="hidden space-y-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <label for="sub-graficos-select" class="block text-sm font-medium text-gray-700">Item de Serviço Gráfico</label>
+                    <select id="sub-graficos-select" name="sub-graficos-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="" disabled selected>Selecione o item</option>
+                        <option value="folder">Fôlder</option>
+                        <option value="carimbo">Carimbo</option>
+                        <option value="adesivagem">Adesivagem</option>
+                    </select>
+                </div>
+
+                <!-- Sub-listas de Manutenção Predial -->
+                <div id="sub-predial" class="hidden space-y-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <label for="sub-predial-select" class="block text-sm font-medium text-gray-700">Categoria de Manutenção Predial</label>
+                    <select id="sub-predial-select" name="sub-predial-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="" disabled selected>Selecione a categoria</option>
+                        <option value="eletrica">Elétrica</option>
+                        <option value="moveis">Móveis/Utensílios</option>
+                        <option value="infraestrutura">Infraestrutura</option>
+                    </select>
+
+                    <div id="sub-eletrica" class="hidden">
+                        <label for="eletrica-item" class="block text-sm font-medium text-gray-700 mt-2">Item de Elétrica</label>
+                        <select id="eletrica-item" name="eletrica-item" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                             <option value="" disabled selected>Selecione o item</option>
+                            <option value="tomadas">Tomadas</option>
+                            <option value="lampadas">Lâmpadas</option>
+                        </select>
+                    </div>
+                    <div id="sub-infraestrutura" class="hidden">
+                        <label for="infraestrutura-item" class="block text-sm font-medium text-gray-700 mt-2">Item de Infraestrutura</label>
+                        <select id="infraestrutura-item" name="infraestrutura-item" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                             <option value="" disabled selected>Selecione o item</option>
+                            <option value="pintura">Pintura</option>
+                            <option value="teto">Teto</option>
+                            <option value="piso">Piso</option>
+                            <option value="fechadura">Fechadura</option>
+                            <option value="elevador">Elevador</option>
+                        </select>
+                    </div>
+                    <div id="sub-moveis" class="hidden space-y-4">
+                        <div>
+                            <label for="moveis-descricao" class="block text-sm font-medium text-gray-700 mt-2">Descrição do Serviço (Móveis/Utensílios)</label>
+                            <textarea id="moveis-descricao" name="moveis-descricao" rows="3" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Descreva o problema ou necessidade do móvel/utensílio."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Anexo (Imagem do Bem)</label>
+                            <div class="file-input-wrapper">
+                                 <div class="file-drop-area">
+                                     <span class="file-input-text">Clique ou arraste para anexar a foto</span>
+                                     <span id="moveis-anexo-filename" class="file-name"></span>
+                                 </div>
+                                 <input type="file" id="moveis-anexo" name="moveis-anexo" class="file-input-native" accept="image/*">
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhamento e Anexo Geral -->
+            <div>
+                <h2 class="text-lg font-semibold text-gray-800">Detalhamento do serviço</h2>
+                <p class="text-sm text-gray-500 mt-1">Para detalhar o serviço, utilize o campo de descrição ou anexe um arquivo.</p>
+                <textarea id="descricao" name="descricao" rows="4" class="w-full p-3 mt-4 border border-gray-300 rounded-lg" placeholder="Descreva o problema ou a necessidade. Para múltiplos itens, liste-os aqui." required></textarea>
+                
+                <div id="anexo-geral-container" class="mt-4">
+                     <label class="block text-sm font-medium text-gray-700 mb-2">Anexar Arquivo (Opcional)</label>
+                     <div class="file-input-wrapper">
+                         <div class="file-drop-area">
+                            <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span class="mt-2 block text-sm font-semibold text-blue-500">Carregue um arquivo</span>
+                            <p class="text-xs text-gray-500">ou arraste e solte</p>
+                            <span id="anexo-geral-filename" class="file-name"></span>
+                         </div>
+                         <input type="file" id="anexo-geral" name="anexo-geral" class="file-input-native" accept="image/*, .pdf, .doc, .docx, .xls, .xlsx, .csv">
+                     </div>
+                </div>
+            </div>
+
+            <!-- Botão de Envio -->
+            <div class="pt-4 text-right">
+                <button type="submit" class="w-full md:w-auto bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                    Enviar Solicitação
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // --- Referências aos elementos do DOM ---
+        const serviceForm = document.getElementById('service-form');
+        const tipoMaterialSelect = document.getElementById('tipo-material');
+        const slaDateInput = document.getElementById('sla-date');
+        const slaPrazoText = document.getElementById('sla-prazo');
+        
+        // Containers de sub-menus
+        const subArCondicionadoContainer = document.getElementById('sub-ar-condicionado');
+        const subGraficosContainer = document.getElementById('sub-graficos');
+        const subPredialContainer = document.getElementById('sub-predial');
+        
+        // Inputs e selects dinâmicos
+        const arEtiquetaAnexo = document.getElementById('ar-etiqueta-anexo');
+        const subGraficosSelect = document.getElementById('sub-graficos-select');
+        const subPredialSelect = document.getElementById('sub-predial-select');
+        const eletricaItem = document.getElementById('eletrica-item');
+        const infraestruturaItem = document.getElementById('infraestrutura-item');
+        const moveisDescricao = document.getElementById('moveis-descricao');
+        const moveisAnexo = document.getElementById('moveis-anexo');
+
+        // Containers de sub-menus de segundo nível
+        const subEletricaContainer = document.getElementById('sub-eletrica');
+        const subInfraestruturaContainer = document.getElementById('sub-infraestrutura');
+        const subMoveisContainer = document.getElementById('sub-moveis');
+        
+        const descricaoGeral = document.getElementById('descricao');
+        
+        // Mapeamento de SLAs em HORAS ÚTEIS
+        const slaMapHours = {
+            'manutencao-ar-condicionado': 48,
+            'manutencao-predial': 72,
+            'transporte': 24,
+            'frete': 'A combinar',
+            'cursos': 120, 
+            'graficos': 168
+        };
+
+        const slaDescriptionMap = {
+            'manutencao-ar-condicionado': 'Prazo pré-definido: 48 horas úteis.',
+            'manutencao-predial': 'Prazo pré-definido: 72 horas úteis.',
+            'transporte': 'Prazo pré-definido: 24 horas úteis.',
+            'frete': 'Prazo pré-definido: A combinar.',
+            'cursos': 'Prazo pré-definido: 5 dias úteis.',
+            'graficos': 'Prazo pré-definido: 7 dias úteis.'
+        };
+
+
+        function calculateDeadlineInDays(businessDaysToAdd) {
+            if (isNaN(businessDaysToAdd)) {
+                return "A combinar";
+            }
+            let deadline = new Date();
+            let addedDays = 0;
+            while (addedDays < businessDaysToAdd) {
+                deadline.setDate(deadline.getDate() + 1);
+                if (deadline.getDay() !== 0 && deadline.getDay() !== 6) {
+                    addedDays++;
+                }
+            }
+            const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            return deadline.toLocaleDateString('pt-BR', options);
+        }
+
+        function getBusinessDaysFromHours(hours) {
+            if (hours >= 24) {
+                return Math.ceil(hours / 24);
+            }
+            return 1;
+        }
+
+        function setFieldsRequired(elements, required) {
+            elements.forEach(el => {
+                if (el) el.required = required;
+            });
+        }
+
+        // --- Função para esconder todos os campos condicionais e resetar 'required' ---
+        function hideAllConditionalFields() {
+            [subArCondicionadoContainer, subGraficosContainer, subPredialContainer, subEletricaContainer, subInfraestruturaContainer, subMoveisContainer].forEach(container => {
+                container.classList.add('hidden');
+            });
+            setFieldsRequired([
+                arEtiquetaAnexo, subGraficosSelect, subPredialSelect, 
+                eletricaItem, infraestruturaItem, moveisDescricao, moveisAnexo
+            ], false);
+            setFieldsRequired([descricaoGeral], true);
+        }
+        
+        // --- Event Listener para o TIPO DE MATERIAL principal ---
+        tipoMaterialSelect.addEventListener('change', function() {
+            hideAllConditionalFields();
+            const selectedService = this.value;
+            
+            const hours = slaMapHours[selectedService];
+            const description = slaDescriptionMap[selectedService];
+            const days = getBusinessDaysFromHours(hours);
+            slaDateInput.value = calculateDeadlineInDays(days);
+            slaPrazoText.textContent = description || "Selecione um Tipo de Material para definir o prazo.";
+
+            if (selectedService === 'manutencao-ar-condicionado') {
+                subArCondicionadoContainer.classList.remove('hidden');
+                setFieldsRequired([arEtiquetaAnexo], true);
+            } else if (selectedService === 'manutencao-predial') {
+                subPredialContainer.classList.remove('hidden');
+                setFieldsRequired([subPredialSelect], true);
+            } else if (selectedService === 'graficos') {
+                subGraficosContainer.classList.remove('hidden');
+                setFieldsRequired([subGraficosSelect], true);
+            }
+        });
+
+        // --- Event Listener para a CATEGORIA DE MANUTENÇÃO PREDIAL ---
+        subPredialSelect.addEventListener('change', function() {
+            [subEletricaContainer, subInfraestruturaContainer, subMoveisContainer].forEach(container => container.classList.add('hidden'));
+            setFieldsRequired([eletricaItem, infraestruturaItem, moveisDescricao, moveisAnexo], false);
+            setFieldsRequired([descricaoGeral], true);
+            
+            const selectedCategory = this.value;
+            
+            if (selectedCategory === 'eletrica') {
+                subEletricaContainer.classList.remove('hidden');
+                setFieldsRequired([eletricaItem], true);
+            } else if (selectedCategory === 'infraestrutura') {
+                subInfraestruturaContainer.classList.remove('hidden');
+                setFieldsRequired([infraestruturaItem], true);
+            } else if (selectedCategory === 'moveis') {
+                subMoveisContainer.classList.remove('hidden');
+                setFieldsRequired([moveisDescricao, moveisAnexo], true);
+                setFieldsRequired([descricaoGeral], false); 
+            }
+        });
+        
+        // --- Lógica para customizar o botão de anexo de arquivo ---
+        function setupFileInput(inputId, textId) {
+            const fileInput = document.getElementById(inputId);
+            const fileNameDisplay = document.getElementById(textId);
+            if(fileInput && fileNameDisplay){
+                fileInput.addEventListener('change', () => {
+                    fileNameDisplay.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : '';
+                });
+            }
+        }
+        
+        setupFileInput('ar-etiqueta-anexo', 'ar-etiqueta-filename');
+        setupFileInput('moveis-anexo', 'moveis-anexo-filename');
+        setupFileInput('anexo-geral', 'anexo-geral-filename');
+
+        // --- Manipulação do Envio do Formulário ---
+        serviceForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            if (!serviceForm.checkValidity()) {
+                serviceForm.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(this);
+            console.log('Dados do formulário:');
+            for (let [key, value] of formData.entries()) {
+                if (value && (typeof value === 'string' || value.size > 0)) {
+                   console.log(`${key}:`, value);
+                }
+            }
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-xl text-center max-w-sm mx-auto">
+                    <h3 class="text-xl font-bold text-gray-800">Sucesso!</h3>
+                    <p class="text-gray-600 mt-2">Sua solicitação foi enviada.</p>
+                    <p class="text-xs text-gray-500 mt-2">(Os dados foram exibidos no console do navegador para demonstração)</p>
+                    <button id="close-modal" class="mt-4 bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700">Fechar</button>
+                </div>`;
+            document.body.appendChild(modal);
+            document.getElementById('close-modal').onclick = () => {
+                document.body.removeChild(modal);
+                serviceForm.reset();
+                window.location.reload();
+            };
+        });
+
+        // --- Inicialização ---
+        window.onload = hideAllConditionalFields;
+    </script>
+
+</body>
+</html>

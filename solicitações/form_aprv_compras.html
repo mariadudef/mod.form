@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Aprovação de Compras</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para o campo de anexo de arquivo */
+        .file-input-label {
+            transition: all 0.2s ease-in-out;
+        }
+        .file-input-label:hover {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        /* Transição para o campo de motivo */
+        #motivo-container {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out, margin-top 0.5s ease-in-out;
+        }
+        #motivo-container.visible {
+            max-height: 500px; /* Altura suficiente para o conteúdo */
+            opacity: 1;
+            margin-top: 1rem; /* Adiciona espaço quando visível */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 space-y-6">
+        <!-- Cabeçalho do Formulário -->
+        <div class="text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Formulário de Aprovação de Compras</h1>
+            <p class="mt-2 text-sm text-gray-500">Preencha os detalhes abaixo para solicitar uma nova compra.</p>
+        </div>
+
+        <!-- Formulário -->
+        <form id="purchase-form" class="space-y-6">
+            <!-- Linha 1: Empresa e Setor -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante</label>
+                    <select id="empresa" name="empresa" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="" disabled selected>Selecione uma empresa</option>
+                        <option>ABF P</option>
+                        <option>ABF T</option>
+                        <option>BRASILTEC</option>
+                        <option>CENTRO DE ENSINO - FACULDADE</option>
+                        <option>EDITORA GRAU</option>
+                        <option>GRAU P ESCOLA</option>
+                        <option>GRAU P FRANQUEADORA</option>
+                        <option>GRAU T FILIAL SP</option>
+                        <option>GRAU T MATRIZ REC</option>
+                        <option>RCC IMOVEIS</option>
+                        <option>RCF - BOA VISTA</option>
+                        <option>RCF - SOLEDADE</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="setor" class="block text-sm font-medium text-gray-700 mb-1">Setor Solicitante</label>
+                    <select id="setor" name="setor" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="" disabled selected>Selecione um setor</option>
+                        <option>SC. Núcleo</option>
+                        <option>Credenciamento</option>
+                        <option>T.I</option>
+                        <option>Projetos</option>
+                        <option>Qualidade</option>
+                        <option>Consultores REC</option>
+                        <option>Consultores SP</option>
+                        <option>Edição</option>
+                        <option>Diretoria</option>
+                        <option>GT Boa Vista</option>
+                        <option>GT Soledade</option>
+                        <option>GP Escola</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Linha 2: Tipo de Item e Diretor -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="tipo-item" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Item</label>
+                    <select id="tipo-item" name="tipo-item" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="" disabled selected>Selecione o tipo</option>
+                        <option>Tecnologia</option>
+                        <option>Imóveis</option>
+                        <option>Móveis/Utensílios</option>
+                        <option>Serviços</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="diretor" class="block text-sm font-medium text-gray-700 mb-1">Diretor Responsável</label>
+                    <select id="diretor" name="diretor" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="" disabled selected>Selecione um diretor</option>
+                        <option>Cristiana da Fonte </option>
+                        <option>Ruy Porto Carreiro</option>
+                        <option>Carolina da Fonte</option>
+                        <option>Hisbello Lima</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Anexo de Cotação -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Anexar Cotação</label>
+                <label for="cotacao" class="file-input-label flex justify-center items-center w-full h-32 px-4 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-white hover:bg-gray-50 transition">
+                    <div class="text-center">
+                        <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span id="file-name" class="mt-2 block text-sm text-gray-500">Clique para selecionar ou arraste o arquivo</span>
+                        <span class="text-xs text-gray-400">(PDF, DOCX, XLSX, PNG, JPG)</span>
+                    </div>
+                    <input id="cotacao" name="cotacao" type="file" class="sr-only">
+                </label>
+            </div>
+
+            <!-- Campo de Observações -->
+            <div>
+                <label for="obs" class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                <textarea id="obs" name="obs" rows="4" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Adicione qualquer informação relevante aqui..."></textarea>
+            </div>
+
+            <!-- Seção de Aprovação -->
+            <div class="border-t border-gray-200 pt-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Ação da Diretoria</h2>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="btn-aprovar" class="w-full sm:w-auto flex-1 text-white bg-green-600 hover:bg-green-700 font-medium rounded-lg px-5 py-3 text-center transition shadow-sm">Aprovado</button>
+                    <button type="button" id="btn-ajustar" class="w-full sm:w-auto flex-1 text-white bg-yellow-500 hover:bg-yellow-600 font-medium rounded-lg px-5 py-3 text-center transition shadow-sm">Devolver para Ajustes</button>
+                    <button type="button" id="btn-rejeitar" class="w-full sm:w-auto flex-1 text-white bg-red-600 hover:bg-red-700 font-medium rounded-lg px-5 py-3 text-center transition shadow-sm">Rejeitado</button>
+                </div>
+
+                <!-- Campo de Motivo (oculto por padrão) -->
+                <div id="motivo-container">
+                    <label for="motivo" class="block text-sm font-medium text-gray-700 mb-1">Motivo</label>
+                    <textarea id="motivo" name="motivo" rows="4" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Descreva o motivo da devolução ou rejeição..."></textarea>
+                </div>
+            </div>
+
+            <!-- Botão de Submissão Final -->
+            <div class="flex justify-end pt-4">
+                <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 shadow-lg">
+                    Enviar Solicitação
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Script para manipular a visibilidade do campo de motivo e o nome do arquivo
+        document.addEventListener('DOMContentLoaded', function () {
+            const motivoContainer = document.getElementById('motivo-container');
+            const btnAjustar = document.getElementById('btn-ajustar');
+            const btnRejeitar = document.getElementById('btn-rejeitar');
+            const btnAprovar = document.getElementById('btn-aprovar');
+
+            const fileInput = document.getElementById('cotacao');
+            const fileNameDisplay = document.getElementById('file-name');
+
+            const showMotivo = () => {
+                motivoContainer.classList.add('visible');
+            };
+
+            const hideMotivo = () => {
+                motivoContainer.classList.remove('visible');
+            };
+
+            // Event listeners para os botões de ação
+            btnAjustar.addEventListener('click', showMotivo);
+            btnRejeitar.addEventListener('click', showMotivo);
+            btnAprovar.addEventListener('click', hideMotivo);
+
+            // Event listener para o input de arquivo
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files.length > 0) {
+                    fileNameDisplay.textContent = this.files[0].name;
+                    fileNameDisplay.classList.add('text-blue-600', 'font-semibold');
+                } else {
+                    fileNameDisplay.textContent = 'Clique para selecionar ou arraste o arquivo';
+                    fileNameDisplay.classList.remove('text-blue-600', 'font-semibold');
+                }
+            });
+
+            // Lógica para submissão do formulário
+            const form = document.getElementById('purchase-form');
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Impede o envio real do formulário para demonstração
+                
+                // Aqui você pode adicionar a lógica para coletar os dados do formulário
+                // e enviá-los para um servidor ou API.
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                
+                console.log('Dados do formulário:', data);
+                alert('Solicitação enviada com sucesso! (Verifique o console para ver os dados)');
+                
+                // Opcional: resetar o formulário após o envio
+                // form.reset();
+                // fileNameDisplay.textContent = 'Clique para selecionar ou arraste o arquivo';
+                // fileNameDisplay.classList.remove('text-blue-600', 'font-semibold');
+                // hideMotivo();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pedido de Compras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="form-container w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-12">
+        
+        <!-- Cabeçalho do Formulário -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-800">Formulário de Pedido de Compras</h1>
+            <p class="text-gray-500 mt-2">Preencha as informações abaixo para solicitar uma nova compra.</p>
+        </div>
+
+        <form id="purchaseForm" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Campo Setor -->
+                <div>
+                    <label for="setor" class="block text-sm font-medium text-gray-700 mb-1">Setor Solicitante</label>
+                    <select id="setor" name="setor" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                        <option selected disabled value="">Selecione um setor...</option>
+                        <option value="SC. Núcleo">SC. Núcleo</option>
+                        <option value="Credenciamento">Credenciamento</option>
+                        <option value="T.I">T.I</option>
+                        <option value="Projetos">Projetos</option>
+                        <option value="Qualidade">Qualidade</option>
+                        <option value="Consultores REC">Consultores REC</option>
+                        <option value="Consultores SP">Consultores SP</option>
+                        <option value="Edição">Edição</option>
+                        <option value="Diretoria">Diretoria</option>
+                        <option value="GT BV">GT Boa Vista</option>
+                        <option value="GT Soledade">GT Soledade</option>
+                        <option value="GP Escola">GP Escola</option>
+                    </select>
+                </div>
+
+                <!-- Campo Prazo de Recebimento (NÃO EDITÁVEL) -->
+                <div>
+                    <label for="prazo" class="block text-sm font-medium text-gray-700 mb-1">Prazo de Recebimento (SLA)</label>
+                    <input type="date" id="prazo" name="prazo" required readonly class="w-full bg-gray-200 border border-gray-300 text-gray-700 text-sm rounded-lg block p-2.5 cursor-not-allowed">
+                    <p id="prazo-info" class="text-xs text-gray-500 mt-1">Selecione um Tipo de Material para definir o prazo.</p>
+                </div>
+                
+                <!-- Campo Empresas -->
+                <div>
+                    <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante</label>
+                    <select id="empresa" name="empresa" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                        <option selected disabled value="">Selecione uma empresa...</option>
+                        <option value="ABF P">ABF P</option>
+                        <option value="ABF T">ABF T</option>
+                        <option value="BRASILTEC">BRASILTEC</option>
+                        <option value="CENTRO DE ENSINO - FACULDADE">CENTRO DE ENSINO - FACULDADE</option>
+                        <option value="EDITORA GRAU">EDITORA GRAU</option>
+                        <option value="GRAU P ESCOLA">GRAU P ESCOLA</option>
+                        <option value="GRAU P FRANQUEADORA">GRAU P FRANQUEADORA</option>
+                        <option value="GRAU T FILIAL SP">GRAU T FILIAL SP</option>
+                        <option value="GRAU T MATRIZ REC">GRAU T MATRIZ REC</option>
+                        <option value="RCC IMOVEIS">RCC IMOVEIS</option>
+                        <option value="RCF - BOA VISTA">RCF - BOA VISTA</option>
+                        <option value="RCF - SOLEDADE">RCF - SOLEDADE</option>
+                    </select>
+                </div>
+
+                <!-- Campo Tipo de Material -->
+                <div>
+                    <label for="tipo_material" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Material</label>
+                    <select id="tipo_material" name="tipo_material" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                        <option selected disabled value="">Selecione o tipo de material...</option>
+                        <option value="material de limpeza">Material de limpeza (ex: detergente, sabão)</option>
+                        <option value="material de escritório">Material de escritório (ex: lápis, caneta, papel)</option>
+                        <option value="ferramentas/acessórios">Ferramentas/Acessórios (ex: martelo, alicate)</option>
+                        <option value="ornamento e decorações">Ornamento e decorações (ex: decoração sazonal, quadros)</option>
+                        <option value="Material de uso e consumo">Material de uso e consumo (ex: copos, café)</option>
+                        <option value="Periférico e equipamentos de Tec.">Periférico e Tecnologia. (ex: mouse, teclado, notbook)</option>
+                        <option value="Brindes">Brindes (ex: Itens personalizadaos)</option>
+                        <option value="material de limpeza">Material de Obra </option>
+                        <option value="Brindes">Insumos de laboratório </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Seção de Anexo -->
+            <div class="border-t border-gray-200 pt-6">
+                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Detalhamento dos Itens</h3>
+                 <p class="text-sm text-gray-600 mb-4">
+                    Para detalhar os itens do seu pedido, por favor, baixe nossa planilha modelo. Preencha-a e anexe no campo abaixo.
+                 </p>
+                
+                 <!-- Link para Baixar a Planilha -->
+                <div class="mb-5">
+                    <a id="downloadLink" href="#" class="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                        Baixar Planilha Modelo (.csv)
+                    </a>
+                </div>
+
+                <!-- Campo de Upload de Arquivo -->
+                <div>
+                    <label for="anexo" class="block text-sm font-medium text-gray-700 mb-2">Anexar Planilha Preenchida</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                    <span>Carregue um arquivo</span>
+                                    <input id="file-upload" name="file-upload" type="file" class="sr-only" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
+                                </label>
+                                <p class="pl-1">ou arraste e solte</p>
+                            </div>
+                            <p id="file-info" class="text-xs text-gray-500">Apenas arquivos .xlsx ou .csv</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de Envio -->
+            <div class="pt-5">
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Enviar Solicitação
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const prazoInput = document.getElementById('prazo');
+            const prazoInfo = document.getElementById('prazo-info');
+            const tipoMaterialSelect = document.getElementById('tipo_material');
+
+            const slas = {
+                'material de limpeza': 5,
+                'material de escritório': 7,
+                'ferramentas/acessórios': 10,
+                'ornamento e decorações': 15,
+                'Material de uso e consumo': 5,
+                'Periférico e equipamentos de Tec.': 15,
+                'Brindes': 20
+            };
+
+            const updatePrazo = (days) => {
+                const slaDate = new Date();
+                slaDate.setDate(slaDate.getDate() + days);
+                const year = slaDate.getFullYear();
+                const month = String(slaDate.getMonth() + 1).padStart(2, '0');
+                const day = String(slaDate.getDate()).padStart(2, '0');
+                prazoInput.value = `${year}-${month}-${day}`;
+                prazoInfo.textContent = `Prazo pré-definido: ${days} dias úteis.`;
+            };
+
+            prazoInput.value = '';
+
+            tipoMaterialSelect.addEventListener('change', (event) => {
+                const selectedType = event.target.value;
+                if (selectedType) {
+                    const slaDays = slas[selectedType] || 7;
+                    updatePrazo(slaDays);
+                } else {
+                    prazoInput.value = '';
+                    prazoInfo.textContent = 'Selecione um Tipo de Material para definir o prazo.';
+                }
+            });
+
+            // --- LÓGICA ATUALIZADA PARA BAIXAR A PLANILHA MODELO ---
+            const downloadLink = document.getElementById('downloadLink');
+            downloadLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                
+                // Cabeçalhos das colunas com "Valor Unitário" removido
+                const headers = "Produto;Descrição;Unidade de Medida;Quantidade;Link do Produto";
+                
+                // Linha de exemplo correspondente com valor removido
+                const exampleRow = "Caneta Esferográfica;\"Cor azul, ponta fina, marca X\";Unidade;10;https://exemplo.com/produto/caneta-azul";
+                
+                const BOM = "\uFEFF";
+                const csvContent = BOM + headers + "\n" + exampleRow;
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement("a");
+                link.setAttribute("href", url);
+                link.setAttribute("download", "modelo_detalhes_pedido.csv");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+
+            // --- LÓGICA PARA MOSTRAR NOME DO ARQUIVO SELECIONADO ---
+            const fileInput = document.getElementById('file-upload');
+            const fileInfo = document.getElementById('file-info');
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length > 0) {
+                    const fileName = fileInput.files[0].name;
+                    fileInfo.textContent = `Arquivo: ${fileName}`;
+                    fileInfo.classList.add('text-green-600', 'font-semibold');
+                } else {
+                    fileInfo.textContent = 'Apenas arquivos .xlsx ou .csv';
+                    fileInfo.classList.remove('text-green-600', 'font-semibold');
+                }
+            });
+            
+            // --- LÓGICA PARA O ENVIO DO FORMULÁRIO (DEMONSTRAÇÃO) ---
+            const purchaseForm = document.getElementById('purchaseForm');
+            purchaseForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (purchaseForm.checkValidity()) {
+                     alert('Formulário enviado com sucesso! (Esta é uma demonstração)');
+                } else {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

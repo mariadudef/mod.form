@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Movimentação de Patrimônio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo base para a página */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        /* Classe de erro para os campos */
+        .field-error {
+            border-color: #ef4444; /* red-500 */
+        }
+        .field-error:focus {
+            --tw-ring-color: #ef4444;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-3xl bg-white rounded-lg shadow-md p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Formulário de Movimentação de Patrimônio</h1>
+            <p class="text-gray-600 mt-2">Preencha as informações abaixo para registrar uma nova movimentação.</p>
+        </div>
+        
+        <!-- Container para mensagens de sucesso -->
+        <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-md relative mb-6" role="alert">
+            <strong class="font-bold">Sucesso!</strong>
+            <span class="block sm:inline">Formulário registrado com sucesso.</span>
+        </div>
+
+        <form id="patrimonio-form" action="#" method="POST" novalidate>
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Campo: Empresa Solicitante -->
+                    <div>
+                        <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante</label>
+                        <select id="empresa" name="empresa" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 bg-white">
+                            <option value="">Selecione uma empresa...</option>
+                            <option>ABF P</option>
+                            <option>ABF T</option>
+                            <option>BRASILTEC</option>
+                            <option>CENTRO DE ENSINO - FACULDADE</option>
+                            <option>EDITORA GRAU</option>
+                            <option>GRAU P ESCOLA</option>
+                            <option>GRAU P FRANQUEADORA</option>
+                            <option>GRAU T FILIAL SP</option>
+                            <option>GRAU T MATRIZ REC</option>
+                            <option>RCC IMOVEIS</option>
+                            <option>RCF - BOA VISTA</option>
+                            <option>RCF - SOLEDADE</option>
+                        </select>
+                        <p class="text-red-500 text-xs mt-1 hidden error-message">Este campo é obrigatório.</p>
+                    </div>
+
+                    <!-- Campo: Setor Solicitante -->
+                    <div>
+                        <label for="setor" class="block text-sm font-medium text-gray-700 mb-1">Setor Solicitante</label>
+                        <select id="setor" name="setor" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 bg-white">
+                            <option value="">Selecione um setor...</option>
+                            <option>SC. Núcleo</option>
+                            <option>Credenciamento</option>
+                            <option>T.I</option>
+                            <option>Projetos</option>
+                            <option>Qualidade</option>
+                            <option>Consultores REC</option>
+                            <option>Consultores SP</option>
+                            <option>Edição</option>
+                            <option>Diretoria</option>
+                            <option>GT Boa Vista</option>
+                            <option>GT Soledade</option>
+                            <option>GP Escola</option>
+                        </select>
+                        <p class="text-red-500 text-xs mt-1 hidden error-message">Este campo é obrigatório.</p>
+                    </div>
+
+                     <!-- Campo: Responsável pelo bem -->
+                    <div>
+                        <label for="responsavel" class="block text-sm font-medium text-gray-700 mb-1">Responsável pelo bem</label>
+                        <input type="text" name="responsavel" id="responsavel" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2" placeholder="Nome completo do responsável">
+                        <p class="text-red-500 text-xs mt-1 hidden error-message">Este campo é obrigatório.</p>
+                    </div>
+
+                    <!-- Campo: CPF -->
+                    <div>
+                        <label for="cpf" class="block text-sm font-medium text-gray-700 mb-1">CPF do Responsável</label>
+                        <input type="text" name="cpf" id="cpf" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2" placeholder="000.000.000-00">
+                        <p class="text-red-500 text-xs mt-1 hidden error-message">CPF inválido ou incompleto.</p>
+                    </div>
+                </div>
+
+                <!-- Campo: Motivo -->
+                <div>
+                    <label for="motivo" class="block text-sm font-medium text-gray-700 mb-1">Motivo da Movimentação</label>
+                    <select id="motivo" name="motivo" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 bg-white">
+                        <option value="">Selecione um motivo...</option>
+                        <option>Admissão</option>
+                        <option>Quebra / substituição</option>
+                        <option>Transferência de departamento</option>
+                        <option>Descarte</option>
+                        <option>Desligamento</option>
+                    </select>
+                    <p class="text-red-500 text-xs mt-1 hidden error-message">Este campo é obrigatório.</p>
+                </div>
+
+                 <!-- Campo: Possui plaqueta -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">O bem possui plaqueta de identificação?</label>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center">
+                            <input id="plaqueta_sim" name="possui_plaqueta" type="radio" value="sim" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="plaqueta_sim" class="ml-2 block text-sm text-gray-900">Sim</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="plaqueta_nao" name="possui_plaqueta" type="radio" value="nao" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                            <label for="plaqueta_nao" class="ml-2 block text-sm text-gray-900">Não</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campo de Anexo (condicional) -->
+                <div id="anexo_container" class="hidden">
+                    <label for="foto_plaqueta" class="block text-sm font-medium text-gray-700 mb-1">Anexar Foto da Plaqueta</label>
+                    <div id="dropzone" class="mt-1 flex flex-col items-center justify-center w-full px-6 py-10 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="text-center">
+                             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600 mt-4">
+                                <label for="foto_plaqueta" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                    <span>Carregue um arquivo</span>
+                                    <input id="foto_plaqueta" name="foto_plaqueta" type="file" class="sr-only">
+                                </label>
+                                <p class="pl-1">ou arraste e solte</p>
+                            </div>
+                            <p id="file-name" class="text-sm text-gray-500 mt-1"></p>
+                        </div>
+                    </div>
+                    <p class="text-red-500 text-xs mt-1 hidden error-message">A foto da plaqueta é obrigatória.</p>
+                </div>
+               
+                <!-- Campo: Observações -->
+                <div>
+                    <label for="obs" class="block text-sm font-medium text-gray-700 mb-1">Observações / Detalhamento</label>
+                    <textarea id="obs" name="obs" rows="4" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2" placeholder="Se não houver plaqueta, descreva o item (Ex: Notebook Dell Vostro, Service Tag: XYZ). Detalhes sobre a movimentação, estado do bem, etc."></textarea>
+                    <p class="text-red-500 text-xs mt-1 hidden error-message">A observação é obrigatória quando não há plaqueta.</p>
+                </div>
+            </div>
+
+            <!-- Botão de Envio -->
+            <div class="mt-8">
+                <button type="submit" class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Enviar Solicitação
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Seletores dos elementos do DOM ---
+            const form = document.getElementById('patrimonio-form');
+            const radioSim = document.getElementById('plaqueta_sim');
+            const radioNao = document.getElementById('plaqueta_nao');
+            const anexoContainer = document.getElementById('anexo_container');
+            const fotoPlaquetaInput = document.getElementById('foto_plaqueta');
+            const cpfInput = document.getElementById('cpf');
+            const successMessageContainer = document.getElementById('success-message');
+            const dropzone = document.getElementById('dropzone');
+            const fileNameDisplay = document.getElementById('file-name');
+
+            // --- Função para mostrar/ocultar erros ---
+            function showError(field, message) {
+                const container = field.closest('div');
+                field.classList.add('field-error');
+                const errorEl = container.querySelector('.error-message');
+                if (errorEl) {
+                    errorEl.textContent = message;
+                    errorEl.classList.remove('hidden');
+                }
+            }
+            
+            function clearError(field) {
+                 const container = field.closest('div');
+                 field.classList.remove('field-error');
+                 const errorEl = container.querySelector('.error-message');
+                if (errorEl) {
+                    errorEl.classList.add('hidden');
+                }
+            }
+            
+            // Limpa erro do dropzone especificamente
+             function clearDropzoneError() {
+                dropzone.classList.remove('field-error');
+                const errorEl = dropzone.parentElement.querySelector('.error-message');
+                if (errorEl) errorEl.classList.add('hidden');
+            }
+
+            // --- Lógica para mostrar/ocultar o campo de anexo ---
+            function toggleAnexo() {
+                if (radioSim.checked) {
+                    anexoContainer.classList.remove('hidden');
+                } else {
+                    anexoContainer.classList.add('hidden');
+                }
+                 // Limpa os erros associados ao alternar
+                clearDropzoneError();
+                clearError(document.getElementById('obs'));
+            }
+            radioSim.addEventListener('change', toggleAnexo);
+            radioNao.addEventListener('change', toggleAnexo);
+
+            // --- Lógica para nome do arquivo ---
+            fotoPlaquetaInput.addEventListener('change', () => {
+                if (fotoPlaquetaInput.files.length > 0) {
+                    fileNameDisplay.textContent = fotoPlaquetaInput.files[0].name;
+                    clearDropzoneError();
+                } else {
+                    fileNameDisplay.textContent = '';
+                }
+            });
+
+
+            // --- Lógica para formatação do CPF ---
+            cpfInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, ''); 
+                if (value.length > 11) value = value.slice(0, 11);
+                if (value.length > 9) value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+                else if (value.length > 6) value = value.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+                else if (value.length > 3) value = value.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+                e.target.value = value;
+            });
+            
+            // --- Lógica de Validação no Envio do Formulário ---
+            form.addEventListener('submit', function (event) {
+                event.preventDefault(); 
+                successMessageContainer.classList.add('hidden');
+                let isValid = true;
+                
+                // Limpa todos os erros existentes
+                form.querySelectorAll('input, select, textarea').forEach(field => clearError(field));
+                clearDropzoneError();
+
+
+                // Valida campos de texto e select
+                ['empresa', 'setor', 'motivo', 'responsavel'].forEach(id => {
+                    const field = document.getElementById(id);
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        showError(field, 'Este campo é obrigatório.');
+                    }
+                });
+                
+                // Valida CPF
+                const cpfField = document.getElementById('cpf');
+                if (!cpfField.value.trim()) {
+                     isValid = false;
+                     showError(cpfField, 'Este campo é obrigatório.');
+                } else if(cpfField.value.length !== 14){
+                    isValid = false;
+                    showError(cpfField, 'CPF inválido ou incompleto.');
+                }
+
+                // Validação condicional da Foto
+                if (radioSim.checked && fotoPlaquetaInput.files.length === 0) {
+                    isValid = false;
+                    showError(dropzone, 'A foto da plaqueta é obrigatória.');
+                }
+                
+                // Validação condicional das Observações
+                const obsTextarea = document.getElementById('obs');
+                if (radioNao.checked && !obsTextarea.value.trim()) {
+                    isValid = false;
+                    showError(obsTextarea, 'A observação é obrigatória quando não há plaqueta.');
+                }
+
+                if (isValid) {
+                    successMessageContainer.classList.remove('hidden');
+                    form.reset(); 
+                    fileNameDisplay.textContent = '';
+                    toggleAnexo(); 
+                    window.scrollTo(0, 0); // Rola para o topo para ver a msg de sucesso
+                }
+            });
+        });
+    </script>
+</body>
+</html>

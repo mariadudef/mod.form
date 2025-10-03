@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Solicitação de Viagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <!-- O menu será inserido aqui pelo script.js -->
+        <div id="menu-container"></div>
+        
+        <main class="bg-white p-6 md:p-8 rounded-xl shadow-md">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Solicitação de Viagem</h1>
+            <form id="travel-request-form" class="space-y-4">
+                <div>
+                    <label for="franquia" class="block text-sm font-medium text-gray-700">Franquia</label>
+                    <select id="franquia" name="franquia" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <option>SÃO JOÃO DE MERITI/RJ</option>
+                        <option>SALVADOR-FONTE NOVA/BA</option>
+                        <option>SALVADOR-CAJAZEIRAS/BA</option>
+                        <option>CARIACICA/ES</option>
+                        <option>TERESINA-CENTRO/PI</option>
+                        <option>NATAL-ZONA NORTE/RN</option>
+                        <option>GOIÂNIA/GO</option>
+                        <option>NATAL-CENTRO/RN</option>
+                        <option>ARACAJU/SE</option>
+                        <option>GUARULHOS/SP</option>
+                        <option>CAMPINA GRANDE/PB</option>
+                        <option>SALVADOR-PLATAFORMA/BA</option>
+                        <option>JOINVILLE/SC</option>
+                        <option>GAMA/DF</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tipo-visita" class="block text-sm font-medium text-gray-700">Tipo de Visita</label>
+                    <select id="tipo-visita" name="tipo-visita" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <option>P.E.F</option>
+                        <option>Suporte</option>
+                        <option>Implantação ADM/Comercial</option>
+                        <option>Implantação Pedagógica</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="colaborador" class="block text-sm font-medium text-gray-700">Colaborador</label>
+                    <input type="text" id="colaborador" name="colaborador" placeholder="Nome do Colaborador" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="data-inicio" class="block text-sm font-medium text-gray-700">Data de Início</label>
+                        <input type="date" id="data-inicio" name="data-inicio" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="data-fim" class="block text-sm font-medium text-gray-700">Data de Fim</label>
+                        <input type="date" id="data-fim" name="data-fim" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="horario-sugerido" class="block text-sm font-medium text-gray-700">Horário Sugerido</label>
+                    <input type="time" id="horario-sugerido" name="horario-sugerido" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="observacoes" class="block text-sm font-medium text-gray-700">Observações</label>
+                    <textarea id="observacoes" name="observacoes" rows="3" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
+                </div>
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-3 px-4 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75">
+                        Enviar Solicitação
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
+

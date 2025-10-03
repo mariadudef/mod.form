@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerir Anexos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <!-- O menu será inserido aqui pelo script.js -->
+        <div id="menu-container"></div>
+
+        <main class="bg-white p-6 rounded-xl shadow-md">
+            <div id="request-info" class="mb-6 pb-4 border-b">
+                <!-- Info da solicitação -->
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Anexos Atuais</h2>
+                    <div id="attachments-list" class="space-y-3">
+                        <!-- Lista de anexos -->
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Adicionar Novo Anexo</h2>
+                    <form id="add-attachment-form" class="space-y-4 p-4 border rounded-lg bg-gray-50">
+                        
+                        <!-- Nova área de upload -->
+                        <div>
+                            <label for="attachment-file-input" class="block text-sm font-medium text-gray-700 mb-2">Arquivo</label>
+                            <div id="drop-zone" class="flex justify-center items-center w-full px-6 py-10 border-2 border-dashed border-gray-300 rounded-lg text-center cursor-pointer hover:border-indigo-500 bg-white">
+                                <div id="drop-zone-text">
+                                    <p class="text-gray-500">Arraste e solte o arquivo aqui</p>
+                                    <p class="text-xs text-gray-400 mt-1">ou</p>
+                                    <p class="text-sm font-semibold text-indigo-600">Clique para selecionar</p>
+                                </div>
+                                <input type="file" id="attachment-file-input" class="hidden">
+                            </div>
+                             <p id="file-name-display" class="mt-2 text-sm text-gray-600"></p>
+                        </div>
+
+                        <div>
+                            <label for="attachment-desc" class="block text-sm font-medium text-gray-700">Descrição</label>
+                            <input type="text" id="attachment-desc" placeholder="Recibo do dia 25/10" required class="mt-1 block w-full px-3 py-2 border rounded-md">
+                        </div>
+                        <button type="submit" class="w-full py-2 px-4 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">Adicionar Anexo</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <button id="back-to-status" class="py-2 px-5 bg-gray-200 text-gray-800 font-semibold rounded-lg hover:bg-gray-300">Voltar</button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

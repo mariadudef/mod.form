@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Solicitação de Passagens e Hospedagem</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles can be added here */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom focus style for better accessibility */
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            outline: none;
+        }
+        /* Style for placeholder in date inputs */
+        input[type="date"]:required:invalid::-webkit-datetime-edit {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+
+    <div class="w-full max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">Solicitação de Passagens e Hospedagem</h1>
+            <p class="text-gray-500 mt-2">Preencha os campos abaixo para iniciar sua solicitação. Campos com * são obrigatórios.</p>
+        </div>
+
+        <!-- Form -->
+        <form action="#" method="POST" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Empresa -->
+                <div>
+                    <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante<span class="text-red-500">*</span></label>
+                    <select id="empresa" name="empresa" class="form-select w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+                        <option value="" disabled selected>Selecione uma empresa</option>
+                        <option value="ABF P">ABF P</option>
+                        <option value="ABF T">ABF T</option>
+                        <option value="BRASILTEC">BRASILTEC</option>
+                        <option value="CENTRO DE ENSINO - FACULDADE">CENTRO DE ENSINO - FACULDADE</option>
+                        <option value="EDITORA GRAU">EDITORA GRAU</option>
+                        <option value="GRAU P ESCOLA">GRAU P ESCOLA</option>
+                        <option value="GRAU P FRANQUEADORA">GRAU P FRANQUEADORA</option>
+                        <option value="GRAU T FILIAL SP">GRAU T FILIAL SP</option>
+                        <option value="GRAU T MATRIZ REC">GRAU T MATRIZ REC</option>
+                        <option value="RCC IMOVEIS">RCC IMOVEIS</option>
+                        <option value="RCF - BOA VISTA">RCF - BOA VISTA</option>
+                        <option value="RCF - SOLEDADE">RCF - SOLEDADE</option>
+                    </select>
+                </div>
+
+                <!-- Responsável -->
+                <div>
+                    <label for="responsavel" class="block text-sm font-medium text-gray-700 mb-1">Responsável <span class="text-red-500">*</span></label>
+                    <input type="text" id="responsavel" name="responsavel" placeholder="Nome completo do responsável" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+                </div>
+
+                <!-- Setor -->
+                <div>
+                    <label for="setor" class="block text-sm font-medium text-gray-700 mb-1">Setor Solicitante <span class="text-red-500">*</span></label>
+                    <select id="setor" name="setor" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                        <option selected disabled value="">Selecione um setor...</option>
+                        <option value="SC. Núcleo">SC. Núcleo</option>
+                        <option value="Credenciamento">Credenciamento</option>
+                        <option value="T.I">T.I</option>
+                        <option value="Projetos">Projetos</option>
+                        <option value="Qualidade">Qualidade</option>
+                        <option value="Consultores REC">Consultores REC</option>
+                        <option value="Consultores SP">Consultores SP</option>
+                        <option value="Edição">Edição</option>
+                        <option value="Diretoria">Diretoria</option>
+                        <option value="ADM BV">GT Boa Vista</option>
+                        <option value="ADM Soledade">GT Soledade</option>
+                        <option value="ADM Gp Escola">GP Escola</option>
+                    </select>
+                </div>
+
+                <!-- Objetivo -->
+                <div>
+                    <label for="objetivo" class="block text-sm font-medium text-gray-700 mb-1">Objetivo da Viagem <span class="text-red-500">*</span></label>
+                    <select id="objetivo" name="objetivo" class="form-select w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+                        <option value="" disabled selected>Selecione o objetivo</option>
+                        <option value="Treinamento">Treinamento</option>
+                        <option value="PEF">PEF</option>
+                        <option value="Implantação">Implantação</option>
+                        <option value="Visitas">Visitas</option>
+                        <option value="Feiras/Eventos">Feiras/Eventos</option>
+                        <option value="Reunião">Reunião</option>
+                    </select>
+                </div>
+                
+                <!-- Período da Viagem Section -->
+                <div class="md:col-span-2">
+                    <h3 class="text-base font-semibold text-gray-800 mb-3">Dados da Viagem: </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Data Inicial -->
+                        <div>
+                            <label for="data_inicio" class="block text-sm font-medium text-gray-700 mb-1">Data Inicial <span class="text-red-500">*</span></label>
+                            <input type="date" id="data_inicio" name="data_inicio" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out text-gray-500" required>
+                        </div>
+
+                        <!-- Data Final -->
+                        <div>
+                            <label for="data_final" class="block text-sm font-medium text-gray-700 mb-1">Data Final <span class="text-red-500">*</span></label>
+                            <input type="date" id="data_final" name="data_final" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out text-gray-500" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Origem -->
+                <div>
+                    <label for="origem" class="block text-sm font-medium text-gray-700 mb-1">Origem <span class="text-red-500">*</span></label>
+                    <input type="text" id="origem" name="origem" placeholder="Endereço de partida" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+                </div>
+                
+                <!-- Destino -->
+                <div>
+                    <label for="destino" class="block text-sm font-medium text-gray-700 mb-1">Destino <span class="text-red-500">*</span></label>
+                    <input type="text" id="destino" name="destino" placeholder="Endereço de destino" class="form-input w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out" required>
+                </div>
+
+                <!-- Observações -->
+                <div class="md:col-span-2">
+                    <label for="observacoes" class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                    <textarea id="observacoes" name="observacoes" rows="4" placeholder="Alguma informação adicional?" class="form-textarea w-full p-3 bg-gray-50 border border-gray-300 rounded-lg transition duration-150 ease-in-out"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-6 text-right">
+                <button type="submit" class="inline-flex justify-center py-3 px-8 border border-transparent shadow-sm text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out">
+                    Enviar Solicitação
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

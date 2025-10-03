@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Cotação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <!-- O menu será inserido aqui pelo script.js -->
+        <div id="menu-container"></div>
+
+        <main class="space-y-8">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div id="request-info">
+                    <!-- Informações da solicitação serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Cotações de Passagem -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">✈️ Cotações de Passagem</h2>
+                        <div id="passagens-list" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Cotações de Hospedagem -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">🏨 Cotações de Hospedagem</h2>
+                        <div id="hospedagens-list" class="space-y-4"></div>
+                    </div>
+                    
+                    <!-- Cotações de Alimentação -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">🍴 Cotações de Alimentação</h2>
+                        <div id="alimentacao-list" class="space-y-4"></div>
+                    </div>
+                    
+                    <!-- Cotações de Ajuda Complementar -->
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">💰 Cotações de Ajuda Complementar</h2>
+                        <div id="ajuda-list" class="space-y-4"></div>
+                    </div>
+
+                     <!-- Seção de Anexos (visível apenas se aprovado) -->
+                    <div id="attachments-section" class="hidden">
+                        <!-- O conteúdo será inserido pelo script.js -->
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-xl shadow-md sticky top-8">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Resumo dos Custos Aprovados</h2>
+                        <div id="summary-content" class="space-y-2">
+                            <!-- Resumo dos custos será inserido aqui -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Cotação (reutilizado) -->
+    <div id="quote-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 overflow-y-auto py-10">
+        <div class="bg-white rounded-lg p-8 w-full max-w-lg m-4">
+            <h2 class="text-xl font-bold mb-4">Editar Cotação</h2>
+            <form id="quote-form" class="space-y-4">
+                <input type="hidden" id="editing-quote-id">
+                 <input type="hidden" id="quote-request-id">
+
+                <div>
+                    <label for="quote-type" class="block text-sm font-medium text-gray-700">Tipo de Cotação</label>
+                    <select id="quote-type" disabled class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm">
+                        <option value="passagem">Passagem</option>
+                        <option value="hospedagem">Hospedagem</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="ajuda_complementar">Ajuda Complementar</option>
+                    </select>
+                </div>
+                
+                <div class="border-t pt-4">
+                    <label for="quote-value" class="block text-sm font-medium text-gray-700">Valor (R$)</label>
+                    <input type="number" id="quote-value" step="0.01" min="0" placeholder="1250.50" required class="mt-1 block w-full px-3 py-2 border rounded-md">
+                </div>
+
+                <!-- Campos específicos para Passagem -->
+                <div id="passagem-fields" class="space-y-4">
+                    <div>
+                        <label for="passagem-tipo" class="block text-sm font-medium text-gray-700">Tipo de Passagem</label>
+                        <select id="passagem-tipo" class="mt-1 block w-full border rounded-md">
+                            <option value="aerea">Aérea</option>
+                            <option value="terrestre">Terrestre</option>
+                        </select>
+                    </div>
+
+                    <!-- Aérea -->
+                    <div id="passagem-aerea-fields" class="space-y-4 border-l-4 border-indigo-200 pl-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label for="passagem-data-ida">Data Ida</label><input type="date" id="passagem-data-ida" class="mt-1 w-full border rounded-md p-2"></div>
+                             <div><label for="passagem-horario-ida">Horário Ida</label><input type="time" id="passagem-horario-ida" class="mt-1 w-full border rounded-md p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label for="passagem-data-volta">Data Volta</label><input type="date" id="passagem-data-volta" class="mt-1 w-full border rounded-md p-2"></div>
+                             <div><label for="passagem-horario-volta">Horário Volta</label><input type="time" id="passagem-horario-volta" class="mt-1 w-full border rounded-md p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label for="passagem-agencia">Agência</label><select id="passagem-agencia" class="mt-1 w-full border rounded-md p-2"><option>Agência A</option><option>Agência B</option></select></div>
+                            <div><label for="passagem-companhia">Companhia</label><select id="passagem-companhia" class="mt-1 w-full border rounded-md p-2"><option>LATAM</option><option>GOL</option><option>AZUL</option></select></div>
+                        </div>
+                        <div><label for="passagem-detalhes">Detalhes</label><textarea id="passagem-detalhes" rows="2" class="mt-1 w-full border rounded-md p-2"></textarea></div>
+                    </div>
+                    
+                    <!-- Terrestre -->
+                    <div id="passagem-terrestre-fields" class="hidden space-y-4 border-l-4 border-green-200 pl-4">
+                        <div>
+                            <label for="passagem-terrestre-tipo">Modalidade</label>
+                            <select id="passagem-terrestre-tipo" class="mt-1 w-full border rounded-md p-2">
+                                <option value="onibus">Ônibus</option>
+                                <option value="proprio">Transporte Próprio</option>
+                            </select>
+                        </div>
+                        
+                        <div id="transporte-proprio-fields" class="hidden bg-gray-50 p-4 rounded-lg space-y-3">
+                            <h4 class="font-semibold text-gray-600">Calcular Reembolso</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label for="transporte-km">Distância (KM)</label><input type="number" id="transporte-km" class="mt-1 w-full border rounded-md p-2"></div>
+                                <div><label for="valor-km">Valor por KM (R$)</label><input type="number" id="valor-km" step="0.01" class="mt-1 w-full border rounded-md p-2"></div>
+                            </div>
+                             <button type="button" id="calcular-reembolso-btn" class="w-full py-2 text-sm bg-green-600 text-white rounded-md hover:bg-green-700">Calcular Valor</button>
+                        </div>
+
+                         <div><label for="terrestre-observacao">Observação</label><textarea id="terrestre-observacao" rows="2" class="mt-1 w-full border rounded-md p-2"></textarea></div>
+                    </div>
+                </div>
+
+                <!-- Hospedagem -->
+                <div id="hospedagem-fields" class="hidden space-y-4">
+                    <div><label for="hospedagem-hotel">Hotel</label><input type="text" id="hospedagem-hotel" class="mt-1 w-full border rounded-md p-2"></div>
+                     <div><label for="hospedagem-diarias">Qtd. Diárias</label><input type="number" id="hospedagem-diarias" min="1" class="mt-1 w-full border rounded-md p-2"></div>
+                    <div><label for="hospedagem-detalhes">Detalhes</label><textarea id="hospedagem-detalhes" rows="3" class="mt-1 w-full border rounded-md p-2"></textarea></div>
+                </div>
+
+                <!-- Alimentação -->
+                <div id="alimentacao-fields" class="hidden space-y-4">
+                     <div><label for="alimentacao-detalhes">Detalhes</label><textarea id="alimentacao-detalhes" rows="3" class="mt-1 w-full border rounded-md p-2"></textarea></div>
+                </div>
+
+                <!-- Ajuda Complementar -->
+                <div id="ajuda_complementar-fields" class="hidden space-y-4">
+                     <div><label for="ajuda_complementar-detalhes">Detalhes</label><textarea id="ajuda_complementar-detalhes" rows="3" class="mt-1 w-full border rounded-md p-2"></textarea></div>
+                </div>
+
+                <div class="flex justify-end space-x-4 pt-4">
+                    <button type="button" id="cancel-quote" class="py-2 px-4 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancelar</button>
+                    <button type="submit" class="py-2 px-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

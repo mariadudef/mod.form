@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Reuniões e Eventos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container {
+            transition: all 0.3s ease-in-out;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem; /* Aumentado para melhor toque */
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .checkbox-label:hover {
+            background-color: #f9fafb;
+            border-color: #d1d5db;
+        }
+        .checkbox-label input:checked ~ span {
+            font-weight: 600; /* Mais forte */
+            color: #1d4ed8;
+        }
+        .checkbox-label input:checked {
+           accent-color: #2563eb;
+        }
+        fieldset:disabled {
+            opacity: 0.5;
+        }
+        fieldset:disabled .checkbox-label {
+            cursor: not-allowed;
+            background-color: #f3f4f6;
+        }
+        /* Estilo para inputs com foco */
+        input:focus, select:focus, textarea:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+            border-color: #2563eb;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="form-container w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-12">
+        
+        <!-- Cabeçalho do Formulário -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-800">Agendamento de Reuniões e Eventos</h1>
+            <p class="text-gray-500 mt-2">Preencha os campos abaixo para agendar sua reunião ou evento.</p>
+        </div>
+
+        <form id="eventForm" class="space-y-8">
+            
+            <!-- Seção 1: Informações Gerais -->
+            <fieldset>
+                <legend class="text-xl font-semibold text-gray-900 mb-6 border-b pb-2">Informações Gerais</legend>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Campo Empresas -->
+                    <div>
+                        <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa Solicitante</label>
+                        <select id="empresa" name="empresa" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                            <option selected disabled value="">Selecione uma empresa...</option>
+                            <option value="ABF P">ABF P</option>
+                            <option value="ABF T">ABF T</option>
+                            <option value="BRASILTEC">BRASILTEC</option>
+                            <option value="CENTRO DE ENSINO - FACULDADE">CENTRO DE ENSINO - FACULDADE</option>
+                            <option value="EDITORA GRAU">EDITORA GRAU</option>
+                            <option value="GRAU P ESCOLA">GRAU P ESCOLA</option>
+                            <option value="GRAU P FRANQUEADORA">GRAU P FRANQUEADORA</option>
+                            <option value="GRAU T FILIAL SP">GRAU T FILIAL SP</option>
+                            <option value="GRAU T MATRIZ REC">GRAU T MATRIZ REC</option>
+                            <option value="RCC IMOVEIS">RCC IMOVEIS</option>
+                            <option value="RCF - BOA VISTA">RCF - BOA VISTA</option>
+                            <option value="RCF - SOLEDADE">RCF - SOLEDADE</option>
+                        </select>
+                    </div>
+
+                    <!-- Campo Tipo do Evento -->
+                    <div>
+                        <label for="tipo_evento" class="block text-sm font-medium text-gray-700 mb-1">Tipo do Evento</label>
+                        <select id="tipo_evento" name="tipo_evento" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                            <option selected disabled value="">Selecione um tipo...</option>
+                            <option value="Franqueados">Evento com Franqueados</option>
+                            <option value="Negócios">Reunião de Negócios</option>
+                            <option value="Treinamento Nacional">Treinamento Nacional</option>
+                            <option value="Diretoria">Reunião da Diretoria</option>
+                            <option value="Treinamento franqueado">Treinamento Franqueados</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Campo Local -->
+                    <div class="md:col-span-2">
+                        <label for="local" class="block text-sm font-medium text-gray-700 mb-1">Local</label>
+                        <select id="local" name="local" required class="w-full p-2.5 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 transition">
+                            <option value="" disabled selected>Selecione um local...</option>
+                            <option value="Sala 1 (Grupo)">Sala 1 (Grupo)</option>
+                            <option value="Sala 2 (Grupo)">Sala 2 (Grupo)</option>
+                            <option value="Sala 3 (Individuais)">Sala 3 (Individuais)</option>
+                            <option value="Sala 4 (Individuais)">Sala 4 (Individuais)</option>
+                            <option value="Sala 5 (Individuais)">Sala 5 (Individuais)</option>
+                            <option value="Sala 6 (Individuais)">Sala 6 (Individuais)</option>
+                            <option value="Sala Executiva">Sala Executiva</option>
+                            <option value="Auditório">Auditório</option>
+                            <option value="Externo">Evento Externo</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Campo Endereço Externo (escondido por padrão) -->
+                    <div id="endereco_externo_container" class="md:col-span-2 hidden">
+                        <label for="endereco_externo" class="block text-sm font-medium text-gray-700 mb-1">Endereço do Evento Externo</label>
+                        <input type="text" id="endereco_externo" name="endereco_externo" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition" placeholder="Informe o endereço completo ou nome do local">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Seção Período do Evento -->
+            <fieldset>
+                 <legend class="text-xl font-semibold text-gray-900 mb-6 border-b pb-2">Período do Evento</legend>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Coluna de Início -->
+                    <div class="space-y-6">
+                        <div>
+                            <label for="data_inicio" class="block text-sm font-medium text-gray-700 mb-1">Data de Início</label>
+                            <input type="date" id="data_inicio" name="data_inicio" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                        </div>
+                        <div>
+                            <label for="hora_inicio" class="block text-sm font-medium text-gray-700 mb-1">Horário de Início</label>
+                            <input type="time" id="hora_inicio" name="hora_inicio" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                        </div>
+                    </div>
+                    <!-- Coluna de Término -->
+                    <div class="space-y-6">
+                        <div>
+                            <label for="data_termino" class="block text-sm font-medium text-gray-700 mb-1">Data de Término</label>
+                            <input type="date" id="data_termino" name="data_termino" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                        </div>
+                        <div>
+                            <label for="hora_termino" class="block text-sm font-medium text-gray-700 mb-1">Horário de Término</label>
+                            <input type="time" id="hora_termino" name="hora_termino" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                        </div>
+                    </div>
+                 </div>
+            </fieldset>
+
+            <!-- Seção 2: Detalhes do Evento -->
+            <fieldset>
+                <legend class="text-xl font-semibold text-gray-900 mb-6 border-b pb-2">Detalhes do Evento</legend>
+                <div class="space-y-8">
+                     <!-- Linha Quantidade e Modalidade -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <!-- Campo QTD Pessoas -->
+                        <div>
+                            <label for="qtd_pessoas" class="block text-sm font-medium text-gray-700 mb-1">Quantidade de Pessoas</label>
+                            <input type="number" id="qtd_pessoas" name="qtd_pessoas" min="1" placeholder="0" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition">
+                        </div>
+                        
+                        <!-- Campo Modalidade -->
+                        <fieldset>
+                            <legend class="block text-sm font-medium text-gray-700 mb-1">Modalidade do Evento</legend>
+                            <div id="modalidade-group" class="flex items-center space-x-4 pt-1">
+                                <label class="checkbox-label flex-1">
+                                    <input type="radio" name="modalidade" value="Presencial" required class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Presencial</span>
+                                </label>
+                                <label class="checkbox-label flex-1">
+                                    <input type="radio" name="modalidade" value="Remoto" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Remoto</span>
+                                </label>
+                                <label class="checkbox-label flex-1">
+                                    <input type="radio" name="modalidade" value="Hibrido" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Híbrido</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    
+                    <!-- Linha Lanche e Brindes -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Campo Checklist Lanche (Múltipla Escolha) -->
+                        <fieldset id="lanche-fieldset">
+                             <legend class="block text-sm font-medium text-gray-700 mb-2"> Serviço de Copa (opcional)</legend>
+                             <div class="space-y-3">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="lanche" value="Somente água e café" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Somente água e café</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="lanche" value="Básico de reuniões" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Básico (pipoca, amendoim, etc.)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="lanche" value="Biscoitos e salgadinhos" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Biscoitos e salgadinhos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="lanche" value="Coffee break completo" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Coffee break completo</span>
+                                </label>
+                             </div>
+                        </fieldset>
+
+                        <!-- Campo Brindes (Múltipla Escolha) -->
+                        <fieldset id="brindes-fieldset">
+                             <legend class="block text-sm font-medium text-gray-700 mb-2">Brindes (opcional)</legend>
+                             <div class="space-y-3">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brindes" value="Caneta" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Caneta</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brindes" value="Bloquinhos" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Bloquinhos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brindes" value="Camisas" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Camisas</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brindes" value="Crachás" class="h-4 w-4">
+                                    <span class="ml-2 text-sm text-gray-700">Crachás</span>
+                                </label>
+                             </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Seção 3: Observações -->
+            <fieldset>
+                 <label for="obs" class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                 <textarea id="obs" name="obs" rows="4" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 transition" placeholder="Adicione qualquer informação relevante aqui (ex: restrições alimentares, equipamentos necessários, etc)"></textarea>
+            </fieldset>
+
+            <!-- Botão de Envio -->
+            <div class="pt-5">
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105">
+                    Agendar Evento
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Referências aos elementos do formulário
+            const eventForm = document.getElementById('eventForm');
+            const tipoEventoInput = document.getElementById('tipo_evento');
+            const localInput = document.getElementById('local');
+            const enderecoExternoContainer = document.getElementById('endereco_externo_container');
+            const enderecoExternoInput = document.getElementById('endereco_externo');
+            
+            const dataInicioInput = document.getElementById('data_inicio');
+            const horaInicioInput = document.getElementById('hora_inicio');
+            const dataTerminoInput = document.getElementById('data_termino');
+            const horaTerminoInput = document.getElementById('hora_termino');
+
+            const modalidadeGroup = document.getElementById('modalidade-group');
+            const lancheFieldset = document.getElementById('lanche-fieldset');
+            const brindesFieldset = document.getElementById('brindes-fieldset');
+
+            // --- Função Central para Gerenciar as Regras do Formulário ---
+            function updateFormRules() {
+                const tipoEvento = tipoEventoInput.value;
+                const local = localInput.value;
+                const modalidade = eventForm.querySelector('input[name="modalidade"]:checked')?.value;
+                
+                // Regra 1: Mostrar/Esconder campo de endereço externo
+                if (local === 'Externo') {
+                    enderecoExternoContainer.classList.remove('hidden');
+                    enderecoExternoInput.required = true;
+                } else {
+                    enderecoExternoContainer.classList.add('hidden');
+                    enderecoExternoInput.required = false;
+                    enderecoExternoInput.value = '';
+                }
+
+                // Regra 2: Habilitar/Desabilitar serviços com base na Modalidade e Tipo de Evento
+                const isReuniaoNegocios = tipoEvento === 'Negócios';
+                const isRemoto = modalidade === 'Remoto';
+
+                // Reseta o estado para o padrão (tudo habilitado)
+                lancheFieldset.disabled = false;
+                brindesFieldset.disabled = false;
+                lancheFieldset.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.disabled = false);
+
+                if (isRemoto) {
+                    lancheFieldset.disabled = true;
+                    brindesFieldset.disabled = true;
+                } else if (isReuniaoNegocios) {
+                    brindesFieldset.disabled = true;
+                    lancheFieldset.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                        if (cb.value !== 'Somente água e café') {
+                            cb.disabled = true;
+                            cb.checked = false;
+                        }
+                    });
+                }
+            }
+
+            // --- Lógica para restringir datas e horas ---
+            const setMinDateTime = () => {
+                const now = new Date();
+                const today = now.toISOString().split('T')[0];
+                dataInicioInput.min = today;
+
+                const updateMinValues = () => {
+                    const now = new Date();
+                    const today = now.toISOString().split('T')[0];
+                    const currentTime = now.toTimeString().slice(0, 5);
+                    
+                    const selectedStartDate = dataInicioInput.value;
+                    const selectedStartTime = horaInicioInput.value;
+
+                    horaInicioInput.min = (selectedStartDate === today) ? currentTime : '';
+                    dataTerminoInput.min = selectedStartDate || today;
+                    horaTerminoInput.min = (dataTerminoInput.value === selectedStartDate && selectedStartTime) ? selectedStartTime : '';
+                };
+                
+                [dataInicioInput, horaInicioInput, dataTerminoInput].forEach(el => el.addEventListener('change', updateMinValues));
+                updateMinValues();
+            };
+            
+            // --- Adiciona os Listeners de Eventos ---
+            tipoEventoInput.addEventListener('change', updateFormRules);
+            localInput.addEventListener('change', updateFormRules);
+            modalidadeGroup.addEventListener('change', updateFormRules);
+
+            // --- Lógica de Envio do Formulário ---
+            eventForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const startDate = new Date(`${dataInicioInput.value}T${horaInicioInput.value}`);
+                const endDate = new Date(`${dataTerminoInput.value}T${horaTerminoInput.value}`);
+
+                if (endDate < startDate) {
+                    alert('Erro: A data/hora de término não pode ser anterior à data/hora de início.');
+                    return;
+                }
+                
+                if (eventForm.checkValidity()) {
+                    const formData = new FormData(eventForm);
+                    const data = Object.fromEntries(formData.entries());
+                    console.log("Formulário Válido! Dados:", data);
+                    alert('Evento agendado com sucesso! (Esta é uma demonstração, verifique o console para ver os dados)');
+                    
+                    eventForm.reset();
+                    updateFormRules(); // Reseta a visibilidade e estado dos campos
+                    setMinDateTime(); 
+                } else {
+                    eventForm.reportValidity();
+                }
+            });
+
+            // --- Inicializa o estado do formulário no carregamento da página ---
+            setMinDateTime();
+            updateFormRules();
+        });
+    </script>
+</body>
+</html>
